@@ -6,8 +6,8 @@
   };
 
   nightly = {
-    version = "0.1.14-nightly.20261201.5564";
-    hash = "sha256-EyilkV118uCTFbVPO7pGeiNC2f8DdhTs1Hp1+yqhII4=";
-    url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.14-nightly.20261201.5564/T3-Code-Nightly-x86_64.AppImage";
+    version = "0.1.14-nightly.20261201.5580";
+    hash = "sha256-uWTR8uHyScRSIKc75s0hk5i01fWhDeE9wCx/l+kdJNQ=";
+    url = "https://github.com/pingdotgg/t3code/releases/download/v0.1.14-nightly.20261201.5580/T3-Code-Nightly-x86_64.AppImage";
   };
 }
