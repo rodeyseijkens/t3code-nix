@@ -2,6 +2,30 @@
 
 Unofficial Nix package for [T3 Code](https://t3.codes) - a minimal web GUI for coding agents.
 
+## Binary cache
+
+The Auto Update workflow pushes every build to `nix-t3code.cachix.org`. With
+the cache enabled, Nix downloads the finished package instead of fetching and
+unpacking the AppImage itself.
+
+The flake lists the cache in its `nixConfig`, but Nix only applies that for
+trusted users, so enable it yourself. On NixOS:
+
+```nix
+nix.settings = {
+  substituters = [ "https://nix-t3code.cachix.org" ];
+  trusted-public-keys = [ "nix-t3code.cachix.org-1:3mn7I8R+lGi6NZfsVJl17eCOBOm0ukA79cGtuzUDqo8=" ];
+};
+```
+
+Elsewhere, run `cachix use nix-t3code`, or pass `--accept-flake-config` if your
+user is in `trusted-users`.
+
+The cache holds builds made against this flake's pinned nixpkgs. With
+`inputs.nixpkgs.follows = "nixpkgs"`, the package builds against your nixpkgs,
+gets a different store path, and is built locally. Drop the `follows` line to
+use the cache.
+
 ## Installation
 
 ### NixOS (Recommended)
