@@ -22,9 +22,9 @@ Elsewhere, run `cachix use nix-t3code`, or pass `--accept-flake-config` if your
 user is in `trusted-users`.
 
 The cache holds builds made against this flake's pinned nixpkgs. With
-`inputs.nixpkgs.follows = "nixpkgs"`, the package builds against your nixpkgs,
-gets a different store path, and is built locally. Drop the `follows` line to
-use the cache.
+`inputs.nixpkgs.follows = "nixpkgs"` or the overlay, the package builds against
+your nixpkgs, gets a different store path, and is built locally. Drop the
+`follows` line and use `t3code.packages.x86_64-linux.*` to get the cached build.
 
 ## Installation
 
