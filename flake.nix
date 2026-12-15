@@ -1,6 +1,13 @@
 {
   description = "T3 Code - Minimal web GUI for coding agents";
 
+  # Prebuilt packages from CI. Nix applies these only for trusted users, and
+  # asks first unless run with --accept-flake-config.
+  nixConfig = {
+    extra-substituters = ["https://nix-t3code.cachix.org"];
+    extra-trusted-public-keys = ["nix-t3code.cachix.org-1:3mn7I8R+lGi6NZfsVJl17eCOBOm0ukA79cGtuzUDqo8="];
+  };
+
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
   outputs = { self, nixpkgs }:

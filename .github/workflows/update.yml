@@ -4,6 +4,17 @@ on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
+  # A packaging or manual version change alters the store path, so rebuild
+  # to refill the cache. The bot's own pushes use GITHUB_TOKEN and never
+  # trigger this.
+  push:
+    branches: [main]
+    paths: [package.nix, flake.nix, flake.lock, versions.nix]
+
+# Push and schedule runs both commit to main; never let them overlap.
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -19,6 +30,12 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
 
+      # Pushes every store path added after this step to the binary cache.
+      - uses: cachix/cachix-action@v18
+        with:
+          name: nix-t3code
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
       - name: Update packages
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -26,7 +43,7 @@ jobs:
 
       - name: Test build
         run: |
-          if git diff --quiet versions.nix; then
+          if git diff --quiet versions.nix && [ "$GITHUB_EVENT_NAME" = schedule ]; then
             echo "No version changes to build"
             exit 0
           fi
